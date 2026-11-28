@@ -91,6 +91,14 @@ class Week16ApiSecurityTests {
     }
 
     @Test
+    @WithMockUser(username = "reader", roles = {"READER"})
+    void rejectsNonNumericPetIdWithBadRequest() throws Exception {
+        mockMvc().perform(get("/api/pets/abc"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value(400));
+    }
+
+    @Test
     @WithMockUser(username = "manager", roles = {"MANAGER"})
     void allowsManagerToCreateUpdateAndDeletePet() throws Exception {
         MvcResult created = mockMvc().perform(post("/api/pets")

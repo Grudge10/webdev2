@@ -15,16 +15,16 @@
 
 | Timestamp | Section Covered | Linked Files / Screens |
 |---|---|---|
-| `<00:00>` | Project identity, Vet Clinic problem, branch `finals`, local topology | `docs/week17/setup.md`, `docs/week18/submission.md` |
+| `<00:00>` | Project identity, Vet Clinic problem, branch `finals`, local topology | `docs/week18/setup.md`, `docs/week18/submission.md` |
 | `<01:30>` | Request architecture trace (`app.js` -> Controller/DTO -> Service -> Repository -> MySQL) | `app.js`, `PetController.java`, `PetService.java` |
 | `<03:30>` | Authenticated CRUD (`Owner` + `Pet`), relationship dropdown, filter/pagination, reload persistence | `http://localhost:8080/`, `index.html`, `OwnerController.java` |
 | `<05:30>` | Negative cases (`400`/`404`/`409`), login/logout, `READER` `403`, CSRF missing-token `403`, direct `curl` | `SecurityConfig.java`, `AuthController.java`, `docs/week15/evidence/security_curl_output.txt` |
 | `<07:30>` | Atomic booking (`veterinarian.available_slots` + `appointment`) commit & forced post-write rollback | `AppointmentService.java`, `VeterinarianRepository.java` |
-| `<09:00>` | `./mvnw clean verify` (`16/16`), defect diagnosis, packaged JAR startup, and individual defense | `docs/week16/defects.md`, `docs/week18/evidence/final_verify_output.txt` |
+| `<09:00>` | `./mvnw clean verify` (`18/18`), defect diagnosis, packaged JAR startup, and individual defense | `docs/week16/defects.md`, `docs/week18/evidence/final_verify_output.txt` |
 
 ## Key Documentation References
 
-- [Setup & Deployment Guide](../week17/setup.md)
+- [Setup & Deployment Guide](setup.md)
 - [API Contract](../../API.md)
 - [User Guide](../week17/user_guide.md)
 - [Final Technical Defense Notes](lecture.md)

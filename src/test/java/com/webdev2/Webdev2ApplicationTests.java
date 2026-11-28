@@ -12,6 +12,7 @@ import com.webdev2.exception.ResourceNotFoundException;
 import com.webdev2.model.Veterinarian;
 import com.webdev2.repository.AppointmentRepository;
 import com.webdev2.repository.VeterinarianRepository;
+import com.webdev2.runner.PetDataSeeder;
 import com.webdev2.service.AppointmentService;
 import com.webdev2.service.OwnerService;
 import com.webdev2.service.PetService;
@@ -45,6 +46,22 @@ class Webdev2ApplicationTests {
 
 	@Autowired
 	private AppointmentRepository appointmentRepository;
+
+	@Autowired
+	private PetDataSeeder petDataSeeder;
+
+	@Test
+	void preservesUnownedPetAcrossSeederRerun() {
+		PetDTO created = petService.create(new CreatePetRequest("MC-3003", "StrayPup", "Dog", "Aspin", null));
+		assertNull(created.getOwnerId());
+		try {
+			petDataSeeder.run();
+			PetDTO after = petService.findById(created.getId());
+			assertNull(after.getOwnerId());
+		} finally {
+			petService.delete(created.getId());
+		}
+	}
 
 	@Test
 	void petAndOwnerCrudWorksWithDeletePolicy() {

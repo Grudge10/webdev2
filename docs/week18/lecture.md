@@ -26,7 +26,7 @@ Transactions & Concurrent Requests: `AppointmentService.bookAppointment()` is an
 
 ## 4. Testing, Root-Cause Repair, and Design Tradeoff
 
-Unit Tests: Using Mockito (`ClinicServiceUnitTests`), `4` test cases were used to quickly verify logic without requiring DB locking. Integration tests using `MockMvc` (`7` + `1` test cases) verified filters and CSRF protection. Non-`@Transactional` tests (`2` transaction boundary cases with MySQL and `2` CRUD tests) verified correct InnoDB commit/rollback in `vetclinic_f4_test`. UAT via browsers verified correct form submission, wrapping at size `375x812`, and persistence upon page reload.
+Unit Tests: Using Mockito (`ClinicServiceUnitTests`), `4` test cases were used to quickly verify logic without requiring DB locking. Integration tests using `MockMvc` (`8` + `1` test cases) verified filters and CSRF protection. Non-`@Transactional` tests (`2` transaction boundary cases with MySQL and `3` CRUD/seeder tests) verified correct InnoDB commit/rollback in `vetclinic_f4_test`. UAT via browsers verified correct form submission, wrapping at size `375x812`, and persistence upon page reload.
 
 Root Cause Analysis: Clean schema validation in `vetclinic_f4_test` identified leftover `prelim`/`week9` entities (`Task`, `Department`, `Student`, `User`). These had no equivalent table in `infoman1`. Removal of outdated lab files meant that Hibernate `ddl-auto=validate` matched exactly with `infoman1` SQL. Fixes were made in `PetService` for incorrect handling of the `?sort=` query parameter (`500 -> 400` error code), `NoResourceFoundException` (`500 -> 404` error code), hidden styling on `#user-panel`, and stale state on `#pet-detail`.
 

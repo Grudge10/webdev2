@@ -18,12 +18,12 @@
 | Two-resource browser CRUD + relationship selectors | `PetController`, `OwnerController`, `app.js` | `docs/week14/checkpoint.md`, `API.md` | `<PENDING_TIMESTAMP>` |
 | Atomic booking workflow, rollback & savepoint | `AppointmentService.bookAppointment`, `infoman1/week14/transactions.sql` | `Week16MysqlTransactionTests.java`, `infoman1/week14/evidence/` | `<PENDING_TIMESTAMP>` |
 | `BCrypt` login, CSRF rotation, `READER`/`MANAGER` & DB privileges | `SecurityConfig`, `AuthController`, `04_access_control.sql` | `docs/week15/security_tests.md`, `infoman1/week15/evidence/` | `<PENDING_TIMESTAMP>` |
-| Clean packaged build, backup/restore & restart persistence | `target/webdev2-0.0.1-SNAPSHOT.jar`, `infoman1/week18/release/backup.sql` | `docs/week17/setup.md`, `docs/week17/uat.md`, `infoman1/week17/restore_report.md` | `<PENDING_TIMESTAMP>` |
+| Clean packaged build, backup/restore & restart persistence | `target/webdev2-0.0.1-SNAPSHOT.jar`, `infoman1/week18/release/backup.sql` | `docs/week18/setup.md`, `docs/week17/uat.md`, `infoman1/week17/restore_report.md` | `<PENDING_TIMESTAMP>` |
 
 ## 3. Readiness & Video Playback Checklist
 
 - [x] `application.properties` and `application-example.properties` use placeholders only; no `.env`, DB passwords, or session cookies committed
-- [x] `./mvnw clean verify` passed `16/16` (`0` failures, `0` skipped) on `finals`
+- [x] `./mvnw clean verify` passed `18/18` (`0` failures, `0` skipped) on `finals`
 - [x] Setup guide, API guide, user guide, and restore steps verified end-to-end
 - [ ] Screen walkthrough recorded & uploaded to YouTube as **Unlisted** (`<PENDING_UNLISTED_YOUTUBE_URL>`)
 - [ ] Playback, audio clarity, and code readability verified in a signed-out/private browser window (`<PENDING_CHECK>`)

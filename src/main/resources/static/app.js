@@ -144,6 +144,8 @@ async function request(path, options = {}) {
 function applySignedOut(message = "Sign in to view or manage clinic records.", statusType = "") {
     currentUser = null;
     currentDetailPetId = null;
+    resetPetForm();
+    resetOwnerForm();
     loginPanel.hidden = false;
     userPanel.hidden = true;
     clinicWorkspace.hidden = true;
@@ -152,6 +154,11 @@ function applySignedOut(message = "Sign in to view or manage clinic records.", s
     ownersBody.replaceChildren();
     appointmentsBody.replaceChildren();
     setStatus(authStatus, message, statusType);
+    setStatus(petFormStatus, "");
+    setStatus(petsStatus, "");
+    setStatus(detailStatus, "Select a pet or enter an ID.");
+    setStatus(ownersStatus, "");
+    setStatus(bookingStatus, "");
 }
 
 function applySignedIn(user) {
@@ -302,6 +309,7 @@ async function deletePet(pet, rowCount) {
 }
 
 async function loadPetDetail(id) {
+    currentDetailPetId = null;
     petDetail.replaceChildren();
     if (!id) {
         setStatus(detailStatus, "Please enter a pet ID.", "error");
@@ -556,6 +564,7 @@ petForm.addEventListener("submit", async (e) => {
         resetPetForm();
         await loadPets();
         await loadPetOptions();
+        await loadAppointments();
     } catch (error) {
         setStatus(petFormStatus, error.message, "error");
     } finally {
@@ -602,6 +611,9 @@ ownerForm.addEventListener("submit", async (e) => {
             await loadOwners();
             await loadPets();
             await loadAppointments();
+            if (currentDetailPetId !== null) {
+                await loadPetDetail(currentDetailPetId);
+            }
             setStatus(ownersStatus, `Updated owner "${name}".`, "success");
         }
     } catch (error) {

@@ -41,20 +41,19 @@ public class PetDataSeeder implements CommandLineRunner {
             veterinarianRepository.save(new Veterinarian("Dr. Ramos", "Dermatology", 3));
         }
         if (petRepository.count() == 0) {
-            petRepository.save(new Pet("MC-1001", "Buddy", "Dog", "Golden Retriever"));
-            petRepository.save(new Pet("MC-1002", "Luna", "Cat", "Siamese"));
-            petRepository.save(new Pet("MC-1003", "Max", "Dog", "German Shepherd"));
-            petRepository.save(new Pet("MC-1004", "Milo", "Cat", "Persian"));
-        }
-        List<Owner> owners = ownerRepository.findAll();
-        if (!owners.isEmpty()) {
-            int i = 0;
-            for (Pet p : petRepository.findAll()) {
-                if (p.getOwner() == null) {
-                    p.setOwner(owners.get(i % owners.size()));
-                    petRepository.save(p);
+            List<Owner> owners = ownerRepository.findAll();
+            List<Pet> initialPets = List.of(
+                    new Pet("MC-1001", "Buddy", "Dog", "Golden Retriever"),
+                    new Pet("MC-1002", "Luna", "Cat", "Siamese"),
+                    new Pet("MC-1003", "Max", "Dog", "German Shepherd"),
+                    new Pet("MC-1004", "Milo", "Cat", "Persian")
+            );
+            for (int i = 0; i < initialPets.size(); i++) {
+                Pet pet = initialPets.get(i);
+                if (!owners.isEmpty()) {
+                    pet.setOwner(owners.get(i % owners.size()));
                 }
-                i++;
+                petRepository.save(pet);
             }
         }
     }
