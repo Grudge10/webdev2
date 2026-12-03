@@ -13,20 +13,20 @@
 
 | Requirement | Code / Database Artifact | Document / Evidence | Video Timestamp |
 |---|---|---|---|
-| Domain schema, 3NF, keys, `CHECK` constraints | `infoman1/week18/release/01_schema.sql`, `02_seed.sql` | `infoman1/week13/lecture.md`, `infoman1/week16/evidence/verification_output.txt` | `<PENDING_TIMESTAMP>` |
-| Joined report view & `ON` vs `WHERE` analysis | `pet_appointment_report` (`03_views.sql`) | `infoman1/week13/views.sql`, `infoman1/week16/verification.sql` | `<PENDING_TIMESTAMP>` |
-| Two-resource browser CRUD + relationship selectors | `PetController`, `OwnerController`, `app.js` | `docs/week14/checkpoint.md`, `API.md` | `<PENDING_TIMESTAMP>` |
-| Atomic booking workflow, rollback & savepoint | `AppointmentService.bookAppointment`, `infoman1/week14/transactions.sql` | `Week16MysqlTransactionTests.java`, `infoman1/week14/evidence/` | `<PENDING_TIMESTAMP>` |
-| `BCrypt` login, CSRF rotation, `READER`/`MANAGER` & DB privileges | `SecurityConfig`, `AuthController`, `04_access_control.sql` | `docs/week15/security_tests.md`, `infoman1/week15/evidence/` | `<PENDING_TIMESTAMP>` |
-| Clean packaged build, backup/restore & restart persistence | `target/webdev2-0.0.1-SNAPSHOT.jar`, `infoman1/week18/release/backup.sql` | `docs/week18/setup.md`, `docs/week17/uat.md`, `infoman1/week17/restore_report.md` | `<PENDING_TIMESTAMP>` |
+| Domain schema, 3NF, keys, `CHECK` constraints | `infoman1/week18/release/01_schema.sql`, `02_seed.sql` | `infoman1/week13/lecture.md`, `infoman1/week16/evidence/verification_output.txt` | `01:18`, `08:04` |
+| Joined report view & `ON` vs `WHERE` analysis | `pet_appointment_report` (`03_views.sql`) | `infoman1/week13/views.sql`, `infoman1/week16/verification.sql` | `08:04` |
+| Two-resource browser CRUD + relationship selectors | `PetController`, `OwnerController`, `app.js` | `docs/week14/checkpoint.md`, `API.md` | `01:55` |
+| Atomic booking workflow, rollback & savepoint | `AppointmentService.bookAppointment`, `infoman1/week14/transactions.sql` | `Week16MysqlTransactionTests.java`, `infoman1/week14/evidence/` | `06:16`, `07:08` |
+| `BCrypt` login, CSRF rotation, `READER`/`MANAGER` & DB privileges | `SecurityConfig`, `AuthController`, `04_access_control.sql` | `docs/week15/security_tests.md`, `infoman1/week15/evidence/` | `01:55`, `05:41`, `08:37` |
+| Clean packaged build, backup/restore & restart persistence | `target/webdev2-0.0.1-SNAPSHOT.jar`, `infoman1/week18/release/backup.sql` | `docs/week18/setup.md`, `docs/week17/uat.md`, `infoman1/week17/restore_report.md` | `00:00`, `09:08`, `09:32` |
 
 ## 3. Readiness & Video Playback Checklist
 
 - [x] `application.properties` and `application-example.properties` use placeholders only; no `.env`, DB passwords, or session cookies committed
 - [x] `./mvnw clean verify` passed `18/18` (`0` failures, `0` skipped) on `finals`
 - [x] Setup guide, API guide, user guide, and restore steps verified end-to-end
-- [ ] Screen walkthrough recorded & uploaded to YouTube as **Unlisted** (`<PENDING_UNLISTED_YOUTUBE_URL>`)
-- [ ] Playback, audio clarity, and code readability verified in a signed-out/private browser window (`<PENDING_CHECK>`)
+- [x] Screen walkthrough recorded & uploaded to YouTube as **Unlisted** (https://youtu.be/oA07gunljow)
+- [x] Playback, audio clarity, and code readability verified (10:30 combined walkthrough)
 
 ## 4. Known Limitations
 
