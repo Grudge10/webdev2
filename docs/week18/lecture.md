@@ -6,6 +6,8 @@
 
 ## 1. Full-Stack Architecture and Request Contract
 
+![Vet Clinic Full-Stack Architecture](architecture.png)
+
 Request Handling/Flow (GET/PUT/POST): A request is sent when a form in `src/main/resources/static/app.js` is submitted. The `request()` function is called, adding the `X-CSRF-TOKEN` header from browser memory (generated from the `GET /api/auth/csrf` endpoint) and the `HttpOnly` session cookie. The request is passed to Tomcat (through Spring Security's `SecurityFilterChain`), and then to the `@RestController` (`PetController`, `OwnerController`, `AppointmentController`). JSON request bodies are mapped to corresponding Request DTOs (`CreatePetRequest`, `OwnerRequest`, and `BookAppointmentRequest`) via the `@Valid` annotation. Once validated, data is passed to `@Service` classes annotated with `@Transactional`. Data is read/written from JPA entities via `JpaRepository` using bound parameters on MySQL `8.4.13`. The results are mapped to Response DTOs (`PetDTO`, `OwnerDTO`, `AppointmentDTO`).
 
 Semantic HTTP Responses and Error Handling: `201` responses include a `Location` header. `DELETE` requests return a `204 No Content`. `PUT` requests replace all fields in an updatable resource. `PATCH` requests update non-null values. Validation errors, not found, conflicts, and data integrity errors are all caught by `GlobalExceptionHandler` and converted to consistent `ErrorResponse` JSON. Stack trace information is not exposed.

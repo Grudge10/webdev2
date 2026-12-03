@@ -16,7 +16,7 @@
 | Timestamp | Section Covered | Linked Files / Screens |
 |---|---|---|
 | `<00:00>` | Project identity, Vet Clinic problem, branch `finals`, local topology | `docs/week18/setup.md`, `docs/week18/submission.md` |
-| `<01:30>` | Request architecture trace (`app.js` -> Controller/DTO -> Service -> Repository -> MySQL) | `app.js`, `PetController.java`, `PetService.java` |
+| `<01:30>` | Request architecture trace (`app.js` -> Controller/DTO -> Service -> Repository -> MySQL) | `docs/week18/architecture.png`, `app.js`, `PetController.java`, `PetService.java` |
 | `<03:30>` | Authenticated CRUD (`Owner` + `Pet`), relationship dropdown, filter/pagination, reload persistence | `http://localhost:8080/`, `index.html`, `OwnerController.java` |
 | `<05:30>` | Negative cases (`400`/`404`/`409`), login/logout, `READER` `403`, CSRF missing-token `403`, direct `curl` | `SecurityConfig.java`, `AuthController.java`, `docs/week15/evidence/security_curl_output.txt` |
 | `<07:30>` | Atomic booking (`veterinarian.available_slots` + `appointment`) commit & forced post-write rollback | `AppointmentService.java`, `VeterinarianRepository.java` |
